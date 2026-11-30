@@ -75,7 +75,6 @@ export const exitEase = [0.4, 0, 1, 1] as const;
 export const timing = {
   mountPollMs: 2_000,
   mountWaitMs: 60_000,
-  replugFallbackMs: 8_000,
   sheetCloseHoldMs: 280,
   snackbarPlainMs: 2_400,
   snackbarActionMs: 4_000,
@@ -97,9 +96,7 @@ export const glass = {
   ...generated.glass,
   highlightTop: 0.12, // gap: hairline light edge on a thumb
   pressGlowAlpha: 0.18, // gap: press glow inside the glass block
-  readabilityScrimAlpha: 0.8, // gap: bottom scrim under text placed on a photo
 } as const;
 
-/** Photo surfaces (L7): labels drawn over a photo, and the solid ground behind a photo. Gap: the generator has no photo tokens. */
-export const photoLabel = "#ffffff"; // gap
+/** Photo surfaces (L7): the solid ground behind a photo. Gap: the generator has no photo tokens. */
 export const photoScrim = "#000000"; // gap

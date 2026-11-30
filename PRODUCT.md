@@ -17,7 +17,7 @@ Alpha Console: tạo, sửa, xem thử và ghi bộ M1–M4 (Memory Recall `.DAT
 
 ## Operating Context
 - Máy thử: Oppo Find X9 (ColorOS), Sony Xperia 1 VII, iPhone.
-- Thẻ nhớ qua đầu đọc USB-C hoặc máy ở chế độ Mass Storage; live view qua USB (PTP).
+- Thẻ nhớ qua đầu đọc USB-C hoặc máy ở chế độ Mass Storage. Không có live view (đã bỏ 30/11/2026).
 - Cùng mã nguồn ra bản console web (`/console` của Web.AlphaColorLab) bằng `npm run sync`.
 
 ## Capabilities and Constraints

@@ -59,7 +59,6 @@ export function SettingsSheet({ visible, onClose, onChooseCamera }: Props) {
 
   // Screen links kept from the base menu. Shown below a divider with chevrons, so the screens stay reachable.
   const secondary: Action[] = [
-    { key: "/preview", label: content.preview.entry, icon: null, run: () => router.push("/preview") },
     { key: "/backups", label: content.home.backupsLink, icon: null, run: () => router.push("/backups") },
     { key: "/guide", label: content.home.guideLink, icon: null, run: () => router.push("/guide") },
     { key: "/logs", label: content.guide.logsLink, icon: null, run: () => router.push("/logs") },

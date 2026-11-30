@@ -86,7 +86,7 @@ export default function Write() {
     setDroppedFromPtp(usbMode === null && seenUsbMode === "ptp");
   }
   // The browser has no USB state, so the USB hints do not apply to it.
-  const hint = Platform.OS === "web" ? null : usbHint("write", usb, droppedFromPtp);
+  const hint = Platform.OS === "web" ? null : usbHint(usb, droppedFromPtp);
 
   useEffect(() => {
     phaseRef.current = phase;
@@ -306,7 +306,7 @@ export default function Write() {
           />
         </View>
         <View style={styles.grow}>
-          <Button label={content.write.preview} onPress={() => router.push("/preview")} />
+          <Button label={content.write.finish} onPress={() => router.navigate("/")} />
         </View>
       </View>
     );
