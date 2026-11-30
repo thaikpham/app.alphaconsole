@@ -63,8 +63,8 @@
     },
     {
       "path": "data/preset-sets.json",
-      "bytes": 9550,
-      "sha256": "8c94863f03f6dcd778cd2c582d39197f08e13be369073b632524c6b90f881aff"
+      "bytes": 6526,
+      "sha256": "c05ba30b2e42ffa8b8bc92e9dff9b0a5d58302abb3a92c76969e1a9e5f2dc1c9"
     },
     {
       "path": "lib/app-core/bases.ts",

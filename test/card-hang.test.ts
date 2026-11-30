@@ -13,6 +13,7 @@ import { matchingSet } from "../src/core/web/lib/app-core/sets/match.ts";
 import { compare, explicitPp, planWrite, type CardFile, type CardState, type PlannedFile } from "../src/core/web/lib/app-core/transfer/plan.ts";
 import { overwrittenSlots, recordFor, recordHolds } from "../src/core/web/lib/app-core/transfer/state.ts";
 import { listedSets, validatePresetSets, type PresetSet } from "../src/core/web/lib/presetSets.ts";
+import { withoutPp } from "./noPp.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CARD_DIR = path.join(ROOT, "fixtures/zve10-hang-0x315");
@@ -22,7 +23,7 @@ const BUDGET_MS = 5000;
 const WRITTEN_AT = "2026-11-18T00:00:00.000Z";
 
 const bundled = validatePresetSets(JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/web/data/preset-sets.json"), "utf8")));
-const shoot = bundled.find((s) => s.id === "shoot-easy")!;
+const shoot = withoutPp(bundled.find((s) => s.id === "zv-e10-hybrid")!);
 const listed = listedSets(bundled);
 
 const inspected = (extra: { name: string; base64: string }[] = []): InspectedCard => ({
@@ -35,7 +36,7 @@ const inspected = (extra: { name: string; base64: string }[] = []): InspectedCar
 });
 const hangCard = (): CardState => toCardState(inspected());
 
-/** Ten user sets, each a copy of the shoot-easy settings under its own id, as the set store would hold them. */
+/** Ten user sets, each a copy of the ZV-E10 Hybrid settings without PP under its own id, as the set store would hold them. */
 const userSets = (count: number): PresetSet[] =>
   validatePresetSets(
     Array.from({ length: count }, (_, i) => ({

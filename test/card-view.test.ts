@@ -8,12 +8,13 @@ import { describeCard, toCardState, type InspectedCard } from "../src/core/web/l
 import { planWrite, type CardFile, type CardState } from "../src/core/web/lib/app-core/transfer/plan.ts";
 import { bytesToBase64 } from "../src/core/web/lib/app-core/bases.ts";
 import { listedSets, validatePresetSets } from "../src/core/web/lib/presetSets.ts";
+import { withoutPp } from "./noPp.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_DIR = path.join(ROOT, "fixtures/zve10-hybrid-ppon-pal/PRIVATE/SONY/SETTING/E10");
 const fixture = (name: string): CardFile => ({ name, bytes: new Uint8Array(fs.readFileSync(path.join(FIXTURE_DIR, name))) });
 const sets = validatePresetSets(JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/web/data/preset-sets.json"), "utf8")));
-const shoot = sets.find((s) => s.id === "shoot-easy")!;
+const shoot = withoutPp(sets.find((s) => s.id === "zv-e10-hybrid")!);
 const listed = listedSets(sets);
 const PAL_FILES = ["CAMPR01P.DAT", "CAMPR02P.DAT", "CAMPR03P.DAT", "CAMPR04P.DAT"].map(fixture);
 const palCard = (): CardState => ({ sonyMarkers: true, settingFiles: PAL_FILES });
@@ -37,7 +38,7 @@ test("labels come only from the sets passed in", () => {
   const card = { sonyMarkers: true, settingFiles: planWrite({ sonyMarkers: true, settingFiles: [] }, shoot, "P").map((f) => ({ name: f.relPath.split("/").pop()!, bytes: f.bytes })) };
   const others = sets.filter((s) => s.id !== shoot.id);
   assert.deepEqual(describeCard(card, others).slots.map((s) => s.label), [null, null, null, null]);
-  assert.deepEqual(describeCard(card, sets).slots.map((s) => s.label), ["Hằng ngày", "Hằng ngày", "Hằng ngày", "Hằng ngày"]);
+  assert.deepEqual(describeCard(card, [...sets, shoot]).slots.map((s) => s.label), shoot.slots.map((s) => s.label));
 });
 
 test("empty card: no family, no slots, no error", () => {

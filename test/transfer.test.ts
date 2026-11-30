@@ -15,13 +15,14 @@ import {
 } from "../src/core/web/lib/app-core/transfer/plan.ts";
 import { loadHeaders } from "../src/core/web/lib/app-core/bases.ts";
 import { validatePresetSets } from "../src/core/web/lib/presetSets.ts";
+import { withoutPp } from "./noPp.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FIXTURE_DIR = path.join(ROOT, "fixtures/zve10-hybrid-ppon-pal/PRIVATE/SONY/SETTING/E10");
 const fixture = (name: string): CardFile => ({ name, bytes: new Uint8Array(fs.readFileSync(path.join(FIXTURE_DIR, name))) });
 const sets = validatePresetSets(JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/web/data/preset-sets.json"), "utf8")));
 const hybrid = explicitPp(sets.find((s) => s.id === "zv-e10-hybrid")!);
-const shoot = sets.find((s) => s.id === "shoot-easy")!;
+const shoot = withoutPp(sets.find((s) => s.id === "zv-e10-hybrid")!);
 const EMPTY: CardState = { sonyMarkers: true, settingFiles: [] };
 const HEADER = 0x38;
 

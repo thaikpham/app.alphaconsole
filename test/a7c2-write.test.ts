@@ -10,13 +10,14 @@ import { A6400, A7C2, EXPERIMENTAL_WRITE, ZV_E10 } from "../src/core/web/lib/app
 import { buildSetA7c2, type A7c2SlotSettings } from "../src/core/web/lib/a7c2/apply.ts";
 import { parseA7c2 } from "../src/core/web/lib/a7c2/dat.ts";
 import { validatePresetSets } from "../src/core/web/lib/presetSets.ts";
+import { withoutPp } from "./noPp.ts";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RUN9 = path.join(ROOT, "fixtures/a7c2-run9");
 const bases = [1, 2, 3, 4].map((n) => new Uint8Array(fs.readFileSync(path.join(RUN9, `CAMPR0${n}P.DAT`))));
 const settings: A7c2SlotSettings[] = [{ mode: "P" }, { mode: "A" }, { mode: "S" }, { mode: "M" }];
 const sets = validatePresetSets(JSON.parse(fs.readFileSync(path.join(ROOT, "src/core/web/data/preset-sets.json"), "utf8")));
-const shoot = sets.find((s) => s.id === "shoot-easy")!;
+const shoot = withoutPp(sets.find((s) => s.id === "zv-e10-hybrid")!);
 const EMPTY: CardState = { sonyMarkers: true, settingFiles: [] };
 
 const refusal = (name: string) => (e: unknown) => e instanceof TransferError && e.message === `Chưa hỗ trợ ghi cho ${name}`;
