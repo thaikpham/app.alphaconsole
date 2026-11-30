@@ -92,16 +92,6 @@
       "sha256": "5a8044d6a25b7b9c033b9c26c3ed572d3753d78b7e1bc5d6af02c9563d2e2bfe"
     },
     {
-      "path": "lib/app-core/preview/match.ts",
-      "bytes": 4040,
-      "sha256": "3f8e9bcf5d2eef364a3c9e111828b757489352b094f70af2d714fcf71dee36ab"
-    },
-    {
-      "path": "lib/app-core/preview/props.ts",
-      "bytes": 5040,
-      "sha256": "22cddb3f1c7060d07b62470a608e60091995b6f9b5202dda764c768c0163d1bf"
-    },
-    {
       "path": "lib/app-core/sets/draft.ts",
       "bytes": 5523,
       "sha256": "f9817f215ea42d60a26830a1af4f71490fbe0edd8976feb644d3aeb70f6412dd"
