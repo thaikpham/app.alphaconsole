@@ -14,12 +14,14 @@ import { PresetCard } from "@/home/PresetCard";
 import { loadCameraSelection } from "@/storage/cameraFile";
 import { setStore } from "@/storage/userSetsFile";
 import { Button } from "@/ui/Button";
+import { Card } from "@/ui/Card";
 import { CameraIcon, ChevronDownIcon, GearIcon } from "@/ui/Glyphs";
 import { PinnedBar } from "@/ui/PinnedBar";
 import { Screen } from "@/ui/Screen";
 import { navHeader } from "@/ui/navHeader";
 import { radii, spacing, useTheme } from "@/ui/theme";
 import { press, typeScale } from "@/ui/tokens";
+import { useUpdateNotice } from "@/update/useUpdateNotice";
 
 const noop = () => undefined;
 
@@ -35,6 +37,7 @@ export default function Home() {
   const [userSets, setUserSets] = useState<PresetSet[]>([]);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
+  const updateNotice = useUpdateNotice();
 
   const model = (cameraId ? modelById(cameraId) : null) ?? DEFAULT_MODEL;
   // A set edited through Chỉnh slot shows its edited slots under its own name and id.
@@ -108,6 +111,20 @@ export default function Home() {
         }}
       />
       <Screen footer={footer} scrollEdge>
+        {updateNotice.release ? (
+          <Card>
+            <Text style={[typeScale.body, { color: theme.label }]}>{content.home.update.text(updateNotice.release.version)}</Text>
+            <View style={styles.actions}>
+              <View style={styles.grow}>
+                <Button label={content.home.update.later} onPress={updateNotice.later} variant="secondary" />
+              </View>
+              <View style={styles.grow}>
+                <Button label={content.home.update.install} onPress={updateNotice.update} variant="secondary" />
+              </View>
+            </View>
+          </Card>
+        ) : null}
+
         <Pressable
           onPress={() => setCameraOpen(true)}
           accessibilityRole="button"

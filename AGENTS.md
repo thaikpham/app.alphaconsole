@@ -46,4 +46,5 @@ Docs: https://docs.expo.dev/eas/index.md
 - `src/core/web/` là bản sao byte-for-byte của các file trong `Web.AlphaColorLab/lib/app-core/sync-files.json`. Không sửa tay; sửa ở WEB rồi chạy `npm run sync-core`.
 - Sau mọi thay đổi chạy `npm run sync`: sync-core → typecheck → test → export:web → publish. Lệnh này ghi `public/console-app/VERSION.json` ({appVersion, gitSha, coreHash}); `Web.AlphaColorLab/test/console-app-sync.test.ts` báo "Console web lỗi thời" khi lệch.
 - Module native phải có bản web (`*.web.ts(x)`) hoặc nhánh `Platform.OS === "web"`.
+- Báo cập nhật: app Android đọc `https://alphacolorlab.com/app-release.json` (route `app/app-release.json/route.ts` của WEB, lấy từ `data/app-release.json`) mỗi lần mở; `android.versionCode` lớn hơn bản đang cài thì trang chính hiện thẻ "Có bản mới", nút Cập nhật mở `/tai-app/android.apk`. Code ở `src/update/`. Thông báo chỉ tới người dùng sau khi WEB deploy.
 - `npm run release:android` không nằm trong sync: build APK, đặt vào `Web.AlphaColorLab/public/downloads/`, cập nhật khối `android` trong `Web.AlphaColorLab/data/app-release.json`.

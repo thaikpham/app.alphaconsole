@@ -36,6 +36,11 @@ export const content = {
       text: "Chạm Chia sẻ → Thêm vào MH chính để dùng app như ứng dụng.",
       dismiss: "Đã hiểu",
     },
+    update: {
+      text: (version: string) => `Có bản mới ${version}`,
+      install: "Cập nhật",
+      later: "Để sau",
+    },
     details: { show: "Xem chi tiết", hide: "Ẩn chi tiết" },
     reading: "Đang đọc thẻ…",
     mounting: "Android đang mở thẻ…",
